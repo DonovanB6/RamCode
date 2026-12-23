@@ -7,7 +7,7 @@ const AnsweredQuestions = require('../models/AnsweredQuestions');
 const router = express.Router();
 
 router.get("", checkAuth, (req,res,next) => {
-  Question.count().exec(function (err, count) {
+  Question.countDocuments().then(count => {
 
 
     var random = Math.floor(Math.random() * count)
@@ -23,7 +23,7 @@ router.get("", checkAuth, (req,res,next) => {
           res.status(404).json({message: 'Post not found!'});
         }
       })
-  })
+  }).catch(next);
 })
 
 router.put("", checkAuth, (req,res,next) => {
@@ -53,7 +53,7 @@ router.put("", checkAuth, (req,res,next) => {
       answer2: req.body.answer2,
       answer3: req.body.answer3,
       answer4: req.body.answer4,
-      studentID: req.body.studentId
+      studentID: req.userData.userId
       })
       questions.save().then(result => {
         res.status(201).json({
@@ -63,7 +63,10 @@ router.put("", checkAuth, (req,res,next) => {
     console.log('Done');
 })
 
-router.get("/:id",  (req,res,next) => {
+router.get("/:id", checkAuth, (req,res,next) => {
+  if (req.params.id !== req.userData.userId) {
+    return res.status(403).json({message: "Not Authorized!"});
+  }
   const pageSize = +req.query.pagesize;
   const currentPage = +req.query.page;
 
@@ -78,7 +81,7 @@ router.get("/:id",  (req,res,next) => {
   // }
   questionQuery.then(documents => {
     fetchedQ = documents;
-    return AnsweredQuestions.count();
+    return AnsweredQuestions.countDocuments({studentID: req.params.id});
   })
   .then(count => {
     res.status(200).json({

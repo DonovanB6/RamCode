@@ -5,7 +5,6 @@ import { map } from "rxjs/operators"
 import { AuthService } from "src/app/auth/auth.service";
 
 import { Question } from './Question.model';
-import { response } from 'express';
 import { Router } from '@angular/router';
 
 

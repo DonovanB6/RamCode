@@ -1,12 +1,14 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { Question } from "../Question.model";
 
 import { QuestionsService } from "../Questions.service";
 
 @Component({
-  selector: 'app-question-select',
-  templateUrl: './Question-select.component.html',
-  styleUrls: ['Question-select.component.css']
+    selector: 'app-question-select',
+    templateUrl: './Question-select.component.html',
+    styleUrls: ['Question-select.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class QuestionSelectComponent implements OnInit{

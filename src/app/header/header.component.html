@@ -1,19 +1,27 @@
 <mat-toolbar color="primary">
   <span><a routerLink="/">RamCode</a>
-  </span>
-  <span class="spacer"></span>
-  <ul>
-    <li *ngIf="userIsAuthenticated && this.userRole == 'Teacher'">
+</span>
+<span class="spacer"></span>
+<ul>
+  @if (userIsAuthenticated && this.userRole == 'Teacher') {
+    <li>
       <a mat-button routerLink="/create" routerLinkActive="mat-accent">New Question</a>
     </li>
-    <li *ngIf="!userIsAuthenticated">
+  }
+  @if (!userIsAuthenticated) {
+    <li>
       <a mat-button routerLink="/login" routerLinkActive="mat-accent">Login</a>
     </li>
-    <li *ngIf="userIsAuthenticated && this.userRole == 'Teacher'">
+  }
+  @if (userIsAuthenticated && this.userRole == 'Teacher') {
+    <li>
       <a mat-button routerLink="/signup" routerLinkActive="mat-accent">Create Student Accounts</a>
     </li>
-    <li *ngIf="userIsAuthenticated">
-     <button mat-button (click)="onLogout()">Logout</button>
+  }
+  @if (userIsAuthenticated) {
+    <li>
+      <button mat-button (click)="onLogout()">Logout</button>
     </li>
-  </ul>
+  }
+</ul>
 </mat-toolbar>
