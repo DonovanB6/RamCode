@@ -1,8 +1,6 @@
 import { HttpClient } from "@angular/common/http";
-import { ThisReceiver } from "@angular/compiler";
 import { Injectable } from "@angular/core";
 import { Router } from "@angular/router";
-import { response } from "express";
 import { Head, Subject } from "rxjs";
 
 import { AuthData } from "./auth-data.model";

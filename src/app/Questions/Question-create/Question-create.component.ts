@@ -1,5 +1,4 @@
-import { identifierName } from "@angular/compiler";
-import { Component, OnInit} from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { FormControl, FormGroup, Validators } from "@angular/forms";
 import { ActivatedRoute, ParamMap } from "@angular/router";
 import { Question } from "../Question.model";
@@ -8,9 +7,11 @@ import { Question } from "../Question.model";
 import { QuestionsService } from "../Questions.service";
 
 @Component({
-  selector: 'app-question-create',
-  templateUrl: './Question-create.component.html',
-  styleUrls: ['./Question-create.component.css']
+    selector: 'app-question-create',
+    templateUrl: './Question-create.component.html',
+    styleUrls: ['./Question-create.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class QuestionCreateComponent implements OnInit
 {

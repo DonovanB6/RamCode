@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 
 import { AuthService } from "src/app/auth/auth.service";
 import { PageEvent } from "@angular/material/paginator";
@@ -8,9 +8,11 @@ import { Question } from '../Question.model';
 import { QuestionsService } from "../Questions.service";
 
 @Component({
-  selector: 'app-question-list-student',
-  templateUrl: './Question-list-student.component.html',
-  styleUrls: ['Question-list-student.component.css']
+    selector: 'app-question-list-student',
+    templateUrl: './Question-list-student.component.html',
+    styleUrls: ['Question-list-student.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class QuestionListStudent implements OnInit, OnDestroy
 {

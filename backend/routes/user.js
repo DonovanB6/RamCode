@@ -3,11 +3,21 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 const User = require("../models/user");
+const { jwtSecret } = require("../config");
 
 
 const router = express.Router();
 
-router.post("/signup", (req, res, next) => {
+// A JSON body can hold objects such as {"$gt": ""}, which MongoDB would run as a query.
+const requireCredentials = (req, res, next) => {
+  const { email, password } = req.body;
+  if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
+    return res.status(400).json({message: "Email and password are required"});
+  }
+  next();
+};
+
+router.post("/signup", requireCredentials, (req, res, next) => {
   bcrypt.hash(req.body.password, 10)
   .then(hash=> {
     const user = new User({
@@ -18,7 +28,7 @@ router.post("/signup", (req, res, next) => {
     .then(result => {
       res.status(201).json({
         message: 'User created!!',
-        result: result
+        userId: result._id
       });
     })
     .catch(err =>{
@@ -29,7 +39,7 @@ router.post("/signup", (req, res, next) => {
   });
 });
 
-router.post("/login", (req,res,next) => {
+router.post("/login", requireCredentials, (req,res,next) => {
   let fetchedUser;
   User.findOne({ email: req.body.email})
   .then(user => {
@@ -49,7 +59,7 @@ router.post("/login", (req,res,next) => {
           message: "Auth Failed"
         });
       }
-      const token = jwt.sign({email: fetchedUser.email, userId: fetchedUser._id}, 'supersecret123',{expiresIn: "1h"});
+      const token = jwt.sign({email: fetchedUser.email, userId: fetchedUser._id}, jwtSecret,{expiresIn: "1h"});
       res.status(200).json({
         token: token,
         expiresIn: 3600,

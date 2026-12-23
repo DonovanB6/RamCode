@@ -1,12 +1,13 @@
 const express = require("express");
 
 const checkAuth = require('../middleware/check-auth');
+const checkTeacher = require('../middleware/check-teacher');
 const Question = require("../models/Question");
 
 const router = express.Router();
 
 router.post(
-  "", checkAuth,
+  "", checkAuth, checkTeacher,
   (req,res,next) => {
   const question = new Question({
     title: req.body.title,
@@ -25,7 +26,7 @@ router.post(
 
 });
 
-router.put("/:id", checkAuth,
+router.put("/:id", checkAuth, checkTeacher,
 (req,res,next)=>
 {
   const question = new Question({
@@ -64,7 +65,7 @@ router.get('',(req,res,next) => {
   }
   questionQuery.then(documents => {
     fetchedQ = documents;
-    return Question.count();
+    return Question.countDocuments();
   })
   .then(count => {
     res.status(200).json({
@@ -89,7 +90,7 @@ router.get("/:id", (req,res,next) => {
 
 
 
-router.delete("/:id", checkAuth,
+router.delete("/:id", checkAuth, checkTeacher,
 (req,res,next) => {
   Question.deleteOne({_id: req.params.id, creator: req.userData.userId}).then(result =>
     {
